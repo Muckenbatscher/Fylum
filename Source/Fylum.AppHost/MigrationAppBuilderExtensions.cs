@@ -25,22 +25,21 @@ internal static class MigrationAppBuilderExtensions
                      Migrates the database to the latest available state.
                      All the contexts are ensured to exist.
                      """,
-                    PrepareRequest = (context) =>
+                    PrepareRequest = async (context) =>
                     {
-                        PrepareContextHeaderWithMigrationPerformingKey(context, migrationPerformingKey);
-                        return Task.CompletedTask;
+                        await PrepareContextHeaderWithMigrationPerformingKey(context, migrationPerformingKey);
                     },
                     IconName = "DatabaseCheckmark"
                 });
         }
     }
 
-    private static void PrepareContextHeaderWithMigrationPerformingKey(
+    private static async Task PrepareContextHeaderWithMigrationPerformingKey(
         HttpCommandRequestContext context,
         IResourceBuilder<ParameterResource> migrationPerformingKey)
     {
         var performingKeyHeader = PerfomAuthConstants.MigrationPerformingKeyHeaderName;
-        var key = migrationPerformingKey.Resource.GetValueAsync(context.CancellationToken);
+        var key = await migrationPerformingKey.Resource.GetValueAsync(context.CancellationToken);
         context.Request.Headers.Add(performingKeyHeader, $"Key: {key}");
     }
 }
