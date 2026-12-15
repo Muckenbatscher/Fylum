@@ -101,9 +101,6 @@ jobs:
       run: |
         dotnet test --project Test/${{ matrix.project }}/${{ matrix.project }}.csproj \
           --no-build -c Release --verbosity normal
-      env:
-        Parameters__MigrationPerformingKey: "AnyRandomMigrationPerformingKey"
-        Parameters__JwtSigningKey: "Any sufficiently long enough key to sign the JWT Access Token with"
 
   workflow-status:
     needs: 
